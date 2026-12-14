@@ -1,0 +1,155 @@
+package com.dayglass.app.data.local
+
+import android.content.Context
+import androidx.room.Database
+import androidx.room.Room
+import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
+import com.dayglass.app.data.local.dao.CalendarEventDao
+import com.dayglass.app.data.local.dao.ExpenseDao
+import com.dayglass.app.data.local.dao.GoalDao
+import com.dayglass.app.data.local.dao.HabitDao
+import com.dayglass.app.data.local.dao.IdeaDao
+import com.dayglass.app.data.local.dao.NoteDao
+import com.dayglass.app.data.local.dao.ReminderDao
+import com.dayglass.app.data.local.dao.TaskDao
+import com.dayglass.app.data.local.entity.CalendarEventEntity
+import com.dayglass.app.data.local.entity.AccountEntity
+import com.dayglass.app.data.local.entity.BudgetEntity
+import com.dayglass.app.data.local.entity.ExpenseEntity
+import com.dayglass.app.data.local.entity.FinanceCategoryEntity
+import com.dayglass.app.data.local.entity.GoalEntity
+import com.dayglass.app.data.local.entity.HabitCompletionEntity
+import com.dayglass.app.data.local.entity.HabitEntity
+import com.dayglass.app.data.local.entity.IdeaEntity
+import com.dayglass.app.data.local.entity.MilestoneEntity
+import com.dayglass.app.data.local.entity.NoteEntity
+import com.dayglass.app.data.local.entity.ReminderEntity
+import com.dayglass.app.data.local.entity.TaskEntity
+
+@Database(
+    entities = [
+        GoalEntity::class,
+        MilestoneEntity::class,
+        TaskEntity::class,
+        CalendarEventEntity::class,
+        HabitEntity::class,
+        HabitCompletionEntity::class,
+        IdeaEntity::class,
+        NoteEntity::class,
+        ReminderEntity::class,
+        ExpenseEntity::class,
+        AccountEntity::class,
+        BudgetEntity::class,
+        FinanceCategoryEntity::class
+    ],
+    version = 5,
+    exportSchema = true
+)
+abstract class DayglassDatabase : RoomDatabase() {
+    abstract fun goalDao(): GoalDao
+    abstract fun taskDao(): TaskDao
+    abstract fun calendarEventDao(): CalendarEventDao
+    abstract fun habitDao(): HabitDao
+    abstract fun ideaDao(): IdeaDao
+    abstract fun noteDao(): NoteDao
+    abstract fun reminderDao(): ReminderDao
+    abstract fun expenseDao(): ExpenseDao
+
+    companion object {
+        @Volatile
+        private var INSTANCE: DayglassDatabase? = null
+
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `expenses` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `title` TEXT NOT NULL,
+                        `amount` REAL NOT NULL,
+                        `category` TEXT NOT NULL,
+                        `dateEpochDay` INTEGER NOT NULL,
+                        `paymentMethod` TEXT NOT NULL,
+                        `notes` TEXT NOT NULL,
+                        `goalId` INTEGER,
+                        `createdAtMillis` INTEGER NOT NULL,
+                        FOREIGN KEY(`goalId`) REFERENCES `goals`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_expenses_dateEpochDay` ON `expenses` (`dateEpochDay`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_expenses_goalId` ON `expenses` (`goalId`)")
+            }
+        }
+
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `expenses` ADD COLUMN `transactionType` TEXT NOT NULL DEFAULT 'EXPENSE'")
+            }
+        }
+
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `expenses` ADD COLUMN `accountName` TEXT NOT NULL DEFAULT 'Cash'")
+                db.execSQL("ALTER TABLE `expenses` ADD COLUMN `toAccountName` TEXT NOT NULL DEFAULT ''")
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `accounts` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `name` TEXT NOT NULL,
+                        `accountType` TEXT NOT NULL,
+                        `initialBalance` REAL NOT NULL,
+                        `createdAtMillis` INTEGER NOT NULL
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_accounts_name` ON `accounts` (`name`)")
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `budgets` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `categoryName` TEXT NOT NULL,
+                        `monthlyLimit` REAL NOT NULL,
+                        `yearMonth` TEXT NOT NULL,
+                        `createdAtMillis` INTEGER NOT NULL
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_budgets_categoryName_yearMonth` ON `budgets` (`categoryName`, `yearMonth`)")
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `finance_categories` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `name` TEXT NOT NULL,
+                        `transactionType` TEXT NOT NULL,
+                        `colorHex` INTEGER NOT NULL,
+                        `createdAtMillis` INTEGER NOT NULL
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_finance_categories_name_transactionType` ON `finance_categories` (`name`, `transactionType`)")
+            }
+        }
+
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `expenses` ADD COLUMN `timeMinutes` INTEGER")
+            }
+        }
+
+        fun getInstance(context: Context): DayglassDatabase {
+            return INSTANCE ?: synchronized(this) {
+                INSTANCE ?: Room.databaseBuilder(
+                    context.applicationContext,
+                    DayglassDatabase::class.java,
+                    "dayglass.db"
+                )
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                    .build()
+                    .also { INSTANCE = it }
+            }
+        }
+    }
+}

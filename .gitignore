@@ -1,0 +1,21 @@
+# Gradle / Build
+.gradle/
+.kotlin/
+**/build/
+build/
+
+# Local environment & signing secrets (NEVER commit keystores or local SDK paths)
+local.properties
+*.jks
+*.keystore
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

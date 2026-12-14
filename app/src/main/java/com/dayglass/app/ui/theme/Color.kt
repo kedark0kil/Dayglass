@@ -1,0 +1,131 @@
+package com.dayglass.app.ui.theme
+
+import androidx.compose.runtime.Immutable
+import androidx.compose.ui.graphics.Color
+
+@Immutable
+data class DayglassPalette(
+    val isDark: Boolean,
+    val isNeumorphic: Boolean = false,
+    val backgroundBase: Color,
+    val backgroundSecondary: Color,
+    val orbPrimary: Color,
+    val orbSecondary: Color,
+    val orbTertiary: Color,
+    val glassSurface: Color,
+    val glassSurfaceElevated: Color,
+    val glassBorder: Color,
+    val glassHighlight: Color,
+    val neuLightShadow: Color = Color.White,
+    val neuDarkShadow: Color = Color.Black,
+    val textPrimary: Color,
+    val textSecondary: Color,
+    val textMuted: Color,
+    val accentPurple: Color,
+    val accentBlue: Color,
+    val accentTeal: Color,
+    val statusSuccess: Color,
+    val statusWarning: Color,
+    val statusDanger: Color,
+    val bottomBarBg: Color
+)
+
+val DarkDayglassPalette = DayglassPalette(
+    isDark = true,
+    isNeumorphic = false,
+    backgroundBase = Color(0xFF0C0E14),
+    backgroundSecondary = Color(0xFF121621),
+    orbPrimary = Color(0xFF6B5CE7).copy(alpha = 0.24f),
+    orbSecondary = Color(0xFF3B82F6).copy(alpha = 0.20f),
+    orbTertiary = Color(0xFF2DD4BF).copy(alpha = 0.14f),
+    glassSurface = Color(0xFF1A1F2B).copy(alpha = 0.72f),
+    glassSurfaceElevated = Color(0xFF232938).copy(alpha = 0.82f),
+    glassBorder = Color.White.copy(alpha = 0.14f),
+    glassHighlight = Color.White.copy(alpha = 0.08f),
+    textPrimary = Color(0xFFF4F6FA),
+    textSecondary = Color(0xFFB3BACB),
+    textMuted = Color(0xFF7D8599),
+    accentPurple = Color(0xFF9183FF),
+    accentBlue = Color(0xFF60A5FA),
+    accentTeal = Color(0xFF4FD1C5),
+    statusSuccess = Color(0xFF34D399),
+    statusWarning = Color(0xFFFBBF24),
+    statusDanger = Color(0xFFF87171),
+    bottomBarBg = Color(0xFF141822).copy(alpha = 0.88f)
+)
+
+val LightDayglassPalette = DayglassPalette(
+    isDark = false,
+    isNeumorphic = false,
+    backgroundBase = Color(0xFFF2F4FA),
+    backgroundSecondary = Color(0xFFE9EDF7),
+    orbPrimary = Color(0xFF8B7CFF).copy(alpha = 0.18f),
+    orbSecondary = Color(0xFF60A5FA).copy(alpha = 0.18f),
+    orbTertiary = Color(0xFF5EEAD4).copy(alpha = 0.16f),
+    glassSurface = Color.White.copy(alpha = 0.76f),
+    glassSurfaceElevated = Color.White.copy(alpha = 0.90f),
+    glassBorder = Color.White.copy(alpha = 0.85f),
+    glassHighlight = Color.White.copy(alpha = 0.65f),
+    textPrimary = Color(0xFF141720),
+    textSecondary = Color(0xFF4B5366),
+    textMuted = Color(0xFF7B8397),
+    accentPurple = Color(0xFF6C5CE7),
+    accentBlue = Color(0xFF3B82F6),
+    accentTeal = Color(0xFF0D9488),
+    statusSuccess = Color(0xFF059669),
+    statusWarning = Color(0xFFD97706),
+    statusDanger = Color(0xFFDC2626),
+    bottomBarBg = Color.White.copy(alpha = 0.88f)
+)
+
+val DarkNeumorphicPalette = DayglassPalette(
+    isDark = true,
+    isNeumorphic = true,
+    backgroundBase = Color(0xFF1A1E27),
+    backgroundSecondary = Color(0xFF1A1E27),
+    orbPrimary = Color.Transparent,
+    orbSecondary = Color.Transparent,
+    orbTertiary = Color.Transparent,
+    glassSurface = Color(0xFF222733),
+    glassSurfaceElevated = Color(0xFF282E3C),
+    glassBorder = Color(0xFF424C61),
+    glassHighlight = Color(0xFF2B3242),
+    neuLightShadow = Color(0xFF343C4F),
+    neuDarkShadow = Color(0xFF0E1117),
+    textPrimary = Color(0xFFF3F6FC),
+    textSecondary = Color(0xFFC0C8DA),
+    textMuted = Color(0xFF939DB3),
+    accentPurple = Color(0xFF9B8FFF),
+    accentBlue = Color(0xFF64B5F6),
+    accentTeal = Color(0xFF4FD1C5),
+    statusSuccess = Color(0xFF34D399),
+    statusWarning = Color(0xFFFBBF24),
+    statusDanger = Color(0xFFF87171),
+    bottomBarBg = Color(0xFF222733)
+)
+
+val LightNeumorphicPalette = DayglassPalette(
+    isDark = false,
+    isNeumorphic = true,
+    backgroundBase = Color(0xFFE6EAF2),
+    backgroundSecondary = Color(0xFFE6EAF2),
+    orbPrimary = Color.Transparent,
+    orbSecondary = Color.Transparent,
+    orbTertiary = Color.Transparent,
+    glassSurface = Color(0xFFE6EAF2),
+    glassSurfaceElevated = Color(0xFFECEFF6),
+    glassBorder = Color(0xFFF7F9FD),
+    glassHighlight = Color(0xFFDDE3EE),
+    neuLightShadow = Color.White.copy(alpha = 0.90f),
+    neuDarkShadow = Color(0xFFC1C9D8),
+    textPrimary = Color(0xFF1D2230),
+    textSecondary = Color(0xFF525B70),
+    textMuted = Color(0xFF7D869B),
+    accentPurple = Color(0xFF6C5CE7),
+    accentBlue = Color(0xFF3B82F6),
+    accentTeal = Color(0xFF0D9488),
+    statusSuccess = Color(0xFF059669),
+    statusWarning = Color(0xFFD97706),
+    statusDanger = Color(0xFFDC2626),
+    bottomBarBg = Color(0xFFE6EAF2)
+)
