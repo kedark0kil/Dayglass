@@ -1,6 +1,8 @@
 name: iOS Build & IPA (Template - Requires iOS Project)
 
 on:
+  push:
+    branches: [ main, master ]
   workflow_dispatch:
     inputs:
       scheme:
@@ -19,6 +21,7 @@ on:
 jobs:
   ios:
     name: Build iOS IPA
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[build-ios]')
     runs-on: macos-latest
 
     steps:
@@ -75,8 +78,8 @@ jobs:
           fi
 
           xcodebuild $PROJECT_FLAG \
-            -scheme "${{ inputs.scheme }}" \
-            -configuration "${{ inputs.configuration }}" \
+            -scheme "${{ inputs.scheme || 'Dayglass' }}" \
+            -configuration "${{ inputs.configuration || 'Release' }}" \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/Dayglass.xcarchive" \
