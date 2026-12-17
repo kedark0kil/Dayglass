@@ -153,9 +153,21 @@ class BackupManager(private val database: DayglassDatabase) {
             parsed.habits.any { it.title.isBlank() } ||
             parsed.ideas.any { it.title.isBlank() } ||
             parsed.notes.any { it.title.isBlank() } ||
-            parsed.expenses.any { it.title.isBlank() || it.amount <= 0.0 }
+            parsed.expenses.any { it.title.isBlank() }
         ) {
             return Result.failure(IllegalArgumentException("Backup contains items with blank titles."))
+        }
+        if (parsed.expenses.any { !it.amount.isFinite() || it.amount <= 0.0 }) {
+            return Result.failure(IllegalArgumentException("Backup contains expenses with invalid amounts."))
+        }
+        if (parsed.expenses.any { it.timeMinutes != null && it.timeMinutes !in 0..1439 }) {
+            return Result.failure(IllegalArgumentException("Backup contains expenses with invalid time values."))
+        }
+        if (parsed.budgets.any { !it.monthlyLimit.isFinite() || it.monthlyLimit <= 0.0 }) {
+            return Result.failure(IllegalArgumentException("Backup contains budgets with invalid monthly limits."))
+        }
+        if (parsed.accounts.any { !it.initialBalance.isFinite() }) {
+            return Result.failure(IllegalArgumentException("Backup contains accounts with invalid balances."))
         }
 
         val goalIds = parsed.goals.map { it.id }.toSet()
@@ -172,6 +184,19 @@ class BackupManager(private val database: DayglassDatabase) {
         }
         if (parsed.habitCompletions.any { it.habitId !in habitIds }) {
             return Result.failure(IllegalArgumentException("Backup contains habit check-ins referencing missing habits."))
+        }
+
+        if (parsed.tasks.map { it.id }.toSet().size != parsed.tasks.size ||
+            parsed.calendarEvents.map { it.id }.toSet().size != parsed.calendarEvents.size ||
+            parsed.ideas.map { it.id }.toSet().size != parsed.ideas.size ||
+            parsed.notes.map { it.id }.toSet().size != parsed.notes.size ||
+            parsed.expenses.map { it.id }.toSet().size != parsed.expenses.size ||
+            parsed.accounts.map { it.id }.toSet().size != parsed.accounts.size ||
+            parsed.budgets.map { it.id }.toSet().size != parsed.budgets.size ||
+            parsed.financeCategories.map { it.id }.toSet().size != parsed.financeCategories.size ||
+            parsed.reminders.map { it.id }.toSet().size != parsed.reminders.size
+        ) {
+            return Result.failure(IllegalArgumentException("Backup contains duplicate record IDs."))
         }
 
         return Result.success(parsed)

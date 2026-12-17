@@ -8,9 +8,9 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.media.AudioAttributes
-import android.media.RingtoneManager
 import android.os.Build
+import java.time.Instant
+import java.time.ZoneId
 import androidx.core.content.ContextCompat
 import com.dayglass.app.MainActivity
 import com.dayglass.app.data.local.entity.ReminderEntity
@@ -29,12 +29,6 @@ object ReminderScheduler {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val existing = manager.getNotificationChannel(CHANNEL_ID)
         if (existing == null) {
-            val alarmUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
-                ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-            val audioAttrs = AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_ALARM)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                .build()
             val channel = NotificationChannel(
                 CHANNEL_ID,
                 "Dayglass Alarms & Reminders",
@@ -75,10 +69,7 @@ object ReminderScheduler {
         var triggerAt = reminder.triggerAtMillis
         if (triggerAt <= now) {
             if (reminder.isDailyRecurring) {
-                val dayMillis = 24L * 60L * 60L * 1000L
-                while (triggerAt <= now) {
-                    triggerAt += dayMillis
-                }
+                triggerAt = nextDailyTriggerMillis(triggerAt, now)
             } else {
                 return
             }
@@ -166,5 +157,14 @@ object ReminderScheduler {
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
+    }
+
+    fun nextDailyTriggerMillis(scheduledMillis: Long, nowMillis: Long = System.currentTimeMillis()): Long {
+        val zone = ZoneId.systemDefault()
+        var zoned = Instant.ofEpochMilli(scheduledMillis).atZone(zone)
+        while (zoned.toInstant().toEpochMilli() <= nowMillis) {
+            zoned = zoned.plusDays(1)
+        }
+        return zoned.toInstant().toEpochMilli()
     }
 }

@@ -26,8 +26,9 @@ object AlarmSoundPlayer {
     }
 
     private fun tryPlayUri(context: Context, uri: Uri): Boolean {
+        var player: MediaPlayer? = null
         return try {
-            val player = MediaPlayer().apply {
+            player = MediaPlayer().apply {
                 setAudioAttributes(
                     AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_ALARM)
@@ -42,6 +43,10 @@ object AlarmSoundPlayer {
             mediaPlayer = player
             true
         } catch (_: Exception) {
+            try {
+                player?.release()
+            } catch (_: Exception) {
+            }
             false
         }
     }

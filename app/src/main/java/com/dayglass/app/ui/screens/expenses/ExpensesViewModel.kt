@@ -167,10 +167,11 @@ class ExpensesViewModel(
 
         fun buildSummaries(entries: List<ExpenseEntity>, total: Double): List<ExpenseCategorySummary> {
             if (total <= 0.0) return emptyList()
-            return entries.groupBy { it.category }
+            return entries.groupBy { it.category.trim().lowercase() }
                 .entries
                 .sortedByDescending { it.value.sumOf { e -> e.amount } }
-                .mapIndexed { idx, (catName, list) ->
+                .mapIndexed { idx, (catKey, list) ->
+                    val catName = list.first().category.trim().ifBlank { catKey }
                     val sum = list.sumOf { it.amount }
                     ExpenseCategorySummary(
                         categoryName = catName,

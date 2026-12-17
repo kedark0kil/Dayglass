@@ -22,21 +22,28 @@ android {
 
     val releaseStorePath = System.getenv("RELEASE_STORE_FILE") ?: "../dayglass-release.jks"
     val releaseKeystoreFile = file(releaseStorePath)
+    val releaseStorePassword = System.getenv("RELEASE_STORE_PASSWORD")
+    val releaseKeyAlias = System.getenv("RELEASE_KEY_ALIAS")
+    val releaseKeyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+    val hasReleaseSigning = releaseKeystoreFile.exists() &&
+        !releaseStorePassword.isNullOrBlank() &&
+        !releaseKeyAlias.isNullOrBlank() &&
+        !releaseKeyPassword.isNullOrBlank()
 
     signingConfigs {
-        if (releaseKeystoreFile.exists()) {
+        if (hasReleaseSigning) {
             create("release") {
                 storeFile = releaseKeystoreFile
-                storePassword = System.getenv("RELEASE_STORE_PASSWORD") ?: "dayglass2026"
-                keyAlias = System.getenv("RELEASE_KEY_ALIAS") ?: "dayglass"
-                keyPassword = System.getenv("RELEASE_KEY_PASSWORD") ?: "dayglass2026"
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
             }
         }
     }
 
     buildTypes {
         release {
-            if (releaseKeystoreFile.exists()) {
+            if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
             }
             isMinifyEnabled = false

@@ -40,6 +40,9 @@ class DayglassWidgetProvider : AppWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
         if (intent.action == ACTION_REFRESH) {
+            val now = android.os.SystemClock.elapsedRealtime()
+            if (now - lastRefreshElapsedMs < REFRESH_COOLDOWN_MS) return
+            lastRefreshElapsedMs = now
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, DayglassWidgetProvider::class.java))
             if (ids.isNotEmpty()) {
@@ -50,6 +53,9 @@ class DayglassWidgetProvider : AppWidgetProvider() {
 
     companion object {
         private const val ACTION_REFRESH = "com.dayglass.app.widget.ACTION_REFRESH"
+        private const val REFRESH_COOLDOWN_MS = 2_000L
+        @Volatile
+        private var lastRefreshElapsedMs = 0L
 
         fun requestUpdate(context: Context) {
             val manager = AppWidgetManager.getInstance(context)

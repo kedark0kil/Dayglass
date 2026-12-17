@@ -88,9 +88,11 @@ class ReminderReceiver : BroadcastReceiver() {
                     val db = DayglassDatabase.getInstance(context)
                     val reminder = db.reminderDao().getReminderForTarget(targetType, targetId)
                     if (reminder != null && reminder.isEnabled && prefs.notificationsEnabled) {
-                        val nextDay = reminder.copy(
-                            triggerAtMillis = System.currentTimeMillis() + 24L * 60L * 60L * 1000L
+                        val nextTrigger = ReminderScheduler.nextDailyTriggerMillis(
+                            reminder.triggerAtMillis,
+                            System.currentTimeMillis()
                         )
+                        val nextDay = reminder.copy(triggerAtMillis = nextTrigger)
                         db.reminderDao().updateReminder(nextDay)
                         ReminderScheduler.scheduleReminder(context, nextDay, true)
                     }
