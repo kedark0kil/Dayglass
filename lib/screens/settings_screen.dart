@@ -251,7 +251,7 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(height: 18),
             Center(
               child: Text(
-                'Dayglass Flutter v1.6.1',
+                'Dayglass Flutter v1.6.2',
                 style: TextStyle(color: p.textMuted, fontSize: 12),
               ),
             ),

@@ -1,7 +1,7 @@
 name: dayglass
 description: "100% offline cross-platform personal productivity, habits, goals, ideas, and expense tracker."
 publish_to: "none"
-version: 1.6.1+10
+version: 1.6.2+11
 
 environment:
   sdk: ">=3.4.0 <4.0.0"

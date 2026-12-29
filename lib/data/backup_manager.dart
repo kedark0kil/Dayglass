@@ -23,7 +23,7 @@ class DayglassBackup {
 
   const DayglassBackup({
     this.schemaVersion = currentSchemaVersion,
-    this.appVersion = '1.6.1',
+    this.appVersion = '1.6.2',
     required this.exportedAtMillis,
     this.goals = const [],
     this.milestones = const [],
@@ -79,7 +79,7 @@ class DayglassBackup {
 
   factory DayglassBackup.fromJson(Map<String, dynamic> json) => DayglassBackup(
         schemaVersion: (json['schemaVersion'] as num?)?.toInt() ?? 1,
-        appVersion: (json['appVersion'] as String?) ?? '1.6.1',
+        appVersion: (json['appVersion'] as String?) ?? '1.6.2',
         exportedAtMillis: (json['exportedAtMillis'] as num?)?.toInt() ??
             DateTime.now().millisecondsSinceEpoch,
         goals: _decodeList(json, 'goals', Goal.fromMap),
