@@ -25,11 +25,11 @@ class SettingsScreen extends StatelessWidget {
   }
 
   Future<void> _importBackup(BuildContext context) async {
-    final result = await FilePicker.platform.pickFiles(
+    final file = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: ['json'],
     );
-    final path = result?.files.single.path;
+    final path = file?.path;
     if (path == null) return;
     try {
       final raw = await File(path).readAsString();
@@ -47,11 +47,11 @@ class SettingsScreen extends StatelessWidget {
   }
 
   Future<void> _importCsv(BuildContext context) async {
-    final result = await FilePicker.platform.pickFiles(
+    final file = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: ['csv'],
     );
-    final path = result?.files.single.path;
+    final path = file?.path;
     if (path == null) return;
     try {
       final raw = await File(path).readAsString();
