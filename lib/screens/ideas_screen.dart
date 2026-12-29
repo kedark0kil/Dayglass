@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../data/dayglass_store.dart';
 import '../models/enums.dart';
 import '../theme/dayglass_theme.dart';
@@ -85,6 +85,7 @@ class _IdeasScreenState extends State<IdeasScreen> {
                             icon: Icon(Icons.add_task, color: p.accentPurple, size: 20),
                             onPressed: () async {
                               await store.promoteIdeaToTask(idea);
+                              if (!context.mounted) return;
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                     content: Text('Added "${idea.title}" to today\'s tasks')),

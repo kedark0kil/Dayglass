@@ -1,21 +1,38 @@
-# Gradle / Build
-.gradle/
-.kotlin/
-**/build/
-build/
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
 
-# Local environment & signing secrets (NEVER commit keystores or local SDK paths)
-local.properties
-*.jks
-*.keystore
-
-# IDE
-.idea/
+# IntelliJ / Android Studio / VS Code
 *.iml
 *.ipr
 *.iws
+.idea/
 .vscode/
 
-# OS
-.DS_Store
-Thumbs.db
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+
+# Signing & secrets (NEVER commit keystores or certificates)
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+key.properties
+android/key.properties
+.env

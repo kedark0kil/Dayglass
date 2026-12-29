@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../data/dayglass_store.dart';
 import '../models/entities.dart';
 import '../models/enums.dart';
@@ -111,6 +111,7 @@ Future<void> showTaskEditor(
                         icon: Icon(Icons.delete_outline, color: p.statusDanger),
                         onPressed: () async {
                           await store.deleteTask(existing.id);
+                          if (!ctx.mounted) return;
                           Navigator.pop(ctx);
                         },
                       ),
@@ -136,6 +137,7 @@ Future<void> showTaskEditor(
                               DateTime.now().millisecondsSinceEpoch,
                           completedAtMillis: existing?.completedAtMillis,
                         ));
+                        if (!ctx.mounted) return;
                         Navigator.pop(ctx);
                       },
                       child: const Text('Save'),
@@ -332,6 +334,7 @@ Future<void> showExpenseEditor(
                         icon: Icon(Icons.delete_outline, color: p.statusDanger),
                         onPressed: () async {
                           await store.deleteExpense(existing.id);
+                          if (!ctx.mounted) return;
                           Navigator.pop(ctx);
                         },
                       ),
@@ -368,6 +371,7 @@ Future<void> showExpenseEditor(
                           createdAtMillis: existing?.createdAtMillis ??
                               DateTime.now().millisecondsSinceEpoch,
                         ));
+                        if (!ctx.mounted) return;
                         Navigator.pop(ctx);
                       },
                       child: const Text('Save'),
@@ -498,6 +502,7 @@ Future<void> showEventEditor(
                         icon: Icon(Icons.delete_outline, color: p.statusDanger),
                         onPressed: () async {
                           await store.deleteEvent(existing.id);
+                          if (!ctx.mounted) return;
                           Navigator.pop(ctx);
                         },
                       ),
@@ -520,6 +525,7 @@ Future<void> showEventEditor(
                           createdAtMillis: existing?.createdAtMillis ??
                               DateTime.now().millisecondsSinceEpoch,
                         ));
+                        if (!ctx.mounted) return;
                         Navigator.pop(ctx);
                       },
                       child: const Text('Save'),
@@ -627,6 +633,7 @@ Future<void> showGoalEditor(
                         icon: Icon(Icons.delete_outline, color: p.statusDanger),
                         onPressed: () async {
                           await store.deleteGoal(existing.id);
+                          if (!ctx.mounted) return;
                           Navigator.pop(ctx);
                         },
                       ),
@@ -655,6 +662,7 @@ Future<void> showGoalEditor(
                           createdAtMillis: existing?.createdAtMillis ??
                               DateTime.now().millisecondsSinceEpoch,
                         ));
+                        if (!ctx.mounted) return;
                         Navigator.pop(ctx);
                       },
                       child: const Text('Save'),
@@ -732,6 +740,7 @@ Future<void> showHabitEditor(
                       icon: Icon(Icons.delete_outline, color: p.statusDanger),
                       onPressed: () async {
                         await store.deleteHabit(existing.id);
+                        if (!ctx.mounted) return;
                         Navigator.pop(ctx);
                       },
                     ),
@@ -751,6 +760,7 @@ Future<void> showHabitEditor(
                         createdAtMillis: existing?.createdAtMillis ??
                             DateTime.now().millisecondsSinceEpoch,
                       ));
+                      if (!ctx.mounted) return;
                       Navigator.pop(ctx);
                     },
                     child: const Text('Save'),
@@ -838,6 +848,7 @@ Future<void> showIdeaEditor(
                         icon: Icon(Icons.delete_outline, color: p.statusDanger),
                         onPressed: () async {
                           await store.deleteIdea(existing.id);
+                          if (!ctx.mounted) return;
                           Navigator.pop(ctx);
                         },
                       ),
@@ -860,6 +871,7 @@ Future<void> showIdeaEditor(
                           createdAtMillis: existing?.createdAtMillis ?? now,
                           updatedAtMillis: now,
                         ));
+                        if (!ctx.mounted) return;
                         Navigator.pop(ctx);
                       },
                       child: const Text('Save'),
@@ -928,6 +940,7 @@ Future<void> showNoteEditor(
                       icon: Icon(Icons.delete_outline, color: p.statusDanger),
                       onPressed: () async {
                         await store.deleteNote(existing.id);
+                        if (!ctx.mounted) return;
                         Navigator.pop(ctx);
                       },
                     ),
@@ -948,6 +961,7 @@ Future<void> showNoteEditor(
                         createdAtMillis: existing?.createdAtMillis ?? now,
                         updatedAtMillis: now,
                       ));
+                      if (!ctx.mounted) return;
                       Navigator.pop(ctx);
                     },
                     child: const Text('Save'),

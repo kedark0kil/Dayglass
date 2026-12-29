@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Strictly Neumorphic palette matching Dayglass Android (Color.kt).
 class DayglassPalette {

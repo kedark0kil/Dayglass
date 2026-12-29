@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import '../data/dayglass_store.dart';
@@ -34,10 +34,12 @@ class SettingsScreen extends StatelessWidget {
     try {
       final raw = await File(path).readAsString();
       await store.restoreBackupJson(raw);
+      if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Backup restored successfully.')),
       );
     } catch (e) {
+      if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Restore failed: $e')),
       );
@@ -54,10 +56,12 @@ class SettingsScreen extends StatelessWidget {
     try {
       final raw = await File(path).readAsString();
       final count = await store.importExpensesCsv(raw);
+      if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Imported $count expense entries.')),
       );
     } catch (e) {
+      if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('CSV import failed: $e')),
       );
@@ -234,6 +238,7 @@ class SettingsScreen extends StatelessWidget {
                       );
                       if (confirmed == true) {
                         await store.clearAllData();
+                        if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(content: Text('All local data cleared.')),
                         );
@@ -246,7 +251,7 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(height: 18),
             Center(
               child: Text(
-                'Dayglass Flutter v1.6.0',
+                'Dayglass Flutter v1.6.1',
                 style: TextStyle(color: p.textMuted, fontSize: 12),
               ),
             ),

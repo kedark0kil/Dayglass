@@ -364,7 +364,7 @@ class DayglassStore extends ChangeNotifier {
   String exportBackupJson() {
     final backup = DayglassBackup(
       exportedAtMillis: DateTime.now().millisecondsSinceEpoch,
-      appVersion: '1.6.0',
+      appVersion: '1.6.1',
       goals: goals,
       milestones: milestones,
       tasks: tasks,
