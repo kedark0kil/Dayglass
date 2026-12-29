@@ -21,7 +21,7 @@ class SettingsScreen extends StatelessWidget {
     final dir = await getTemporaryDirectory();
     final file = File('${dir.path}/$filename');
     await file.writeAsString(content);
-    await Share.shareXFiles([XFile(file.path)], subject: subject);
+    await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], subject: subject));
   }
 
   Future<void> _importBackup(BuildContext context) async {
