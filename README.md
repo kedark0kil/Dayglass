@@ -1,32 +1,38 @@
-# Dayglass
+# Dayglass (Flutter — Android & iOS)
 
-100% offline personal productivity & expense tracking Android app (Kotlin, Jetpack Compose, Room, DataStore).
+100% offline cross-platform personal productivity, habits, goals, ideas, notes, and expense tracker built with Flutter. Uses a single codebase and Neumorphic design system for both **Android** and **iOS**.
 
-## Version Management & GitHub Releases
+## Key Features
+- **Strictly Offline**: Zero `INTERNET` permission on Android; all data stays in local SQLite (`dayglass.db`) via `sqflite`.
+- **Neumorphism UI**: Dark, Light, and System theme modes matching the original native Android Dayglass palette.
+- **Full Feature Parity**:
+  - **Today**: KPIs, overdue tasks, today's tasks, events, and daily habit check-ins with streaks.
+  - **Calendar**: Month grid with customizable week start (Monday/Sunday) and selected-day agenda.
+  - **Expenses**: Income / Expense / Transfer tracking with TimePicker (`timeMinutes`), account & payment method, case-insensitive category breakdown, and CSV import/export (formula-injection protected).
+  - **Goals & Habits**: Progress tracking, milestones (auto or manual progress), and daily habits.
+  - **Ideas & Notes**: Favorites, pinned notes, categories/tags, and promote-idea-to-task.
+  - **Progress & Search**: Offline analytics and unified search across all records.
+  - **Settings**: Theme mode, currency symbol, date format, week start, JSON backup/restore (compatible with Android Dayglass v1 backup schema), CSV export/import, and clear all data.
+- **Security Hardening**: CSV formula prefix neutralization (`=`, `+`, `-`, `@`, `\t`, `\r`), strict backup validation (`isFinite`, `> 0`, `timeMinutes 0..1439`, duplicate-ID rejection).
 
-1. Bump `versionCode` and `versionName` in `app/build.gradle.kts`.
-2. Commit and push to `main`:
-   ```bash
-   git add .
-   git commit -m "Release v1.5.0"
-   git push origin main
-   ```
-3. Tag a release to trigger an automatic GitHub Release with Debug & Release APKs attached:
-   ```bash
-   git tag v1.5.0
-   git push origin v1.5.0
-   ```
+## Quick Start (Local)
+```bash
+flutter create --org com.dayglass --project-name dayglass --platforms=android,ios .
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
 
-## GitHub Actions Secrets (Optional for Signed Release APKs)
+## GitHub Actions Builds (Android + iOS)
+Push to GitHub and `.github/workflows/flutter.yml` will automatically:
+1. Run `flutter analyze` and `flutter test`.
+2. Build the **Android Release APK** (`ubuntu-latest`) with `INTERNET` permission stripped from `AndroidManifest.xml`.
+3. Build the **unsigned iOS `.ipa`** (`macos-latest`) on manual dispatch or version tags (`v*`).
 
-In **Repository → Settings → Secrets and variables → Actions**, add:
-- `ANDROID_KEYSTORE_BASE64`: `base64 -w 0 dayglass-release.jks`
-- `ANDROID_STORE_PASSWORD`: Keystore password
-- `ANDROID_KEY_ALIAS`: Key alias (`dayglass`)
-- `ANDROID_KEY_PASSWORD`: Key password
-
-If these secrets are omitted, GitHub Actions still runs all unit tests, builds the **Debug APK**, and builds an unsigned **Release APK**.
-
-## iOS (.ipa) Note
-
-Dayglass is currently a native Android app (Jetpack Compose + Room) with no iOS Xcode target yet. `.github/workflows/ios.yml` is provided as a manual (`workflow_dispatch`) template for when an `iosApp/` Xcode project (SwiftUI or Kotlin/Compose Multiplatform) is added.
+### Android Signing Secrets
+Configure these 4 secrets in **Settings → Secrets and variables → Actions** for signed production APKs:
+- `ANDROID_KEYSTORE_BASE64`
+- `ANDROID_STORE_PASSWORD`
+- `ANDROID_KEY_ALIAS`
+- `ANDROID_KEY_PASSWORD`
